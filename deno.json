@@ -1,7 +1,7 @@
 {
   "tasks": {
     "dev": "deno bundle src/main.ts -o dist/app.js --watch & deno run -A jsr:@std/http/file-server -p 8000 .",
-    "build": "deno bundle src/main.ts -o dist/app.js --minify"
+    "build": "deno bundle src/main.ts -o dist/app.js --minify && mkdir -p dist && sed 's|dist/app\\.js|app.js|g' index.html > dist/index.html"
   },
   "imports": {
     "lucide": "npm:lucide@1.91.0"
