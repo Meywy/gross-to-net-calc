@@ -1,3 +1,0 @@
-[functions.gross-to-net-calc]
-entrypoint = "../src/main.ts"
-verify_jwt = false
