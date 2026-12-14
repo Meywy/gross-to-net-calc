@@ -1,0 +1,16 @@
+{
+  "tasks": {
+    "dev": "deno bundle src/main.ts -o dist/app.js --watch & deno run -A jsr:@std/http/file-server -p 8000 .",
+    "build": "deno bundle src/main.ts -o dist/app.js --minify"
+  },
+  "imports": {
+    "lucide": "npm:lucide@1.91.0"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["dom", "dom.iterable", "deno.ns"]
+  },
+  "fmt": {
+    "lineWidth": 100
+  }
+}
