@@ -4,8 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Jednoduchá kalkulačka čisté mzdy zaměstnance pro rok 2026.">
-    <meta name="color-scheme" content="light">
+    <meta name="color-scheme" content="light dark">
     <title>Kalkulačka čisté mzdy 2026</title>
+    <script>
+      // nastaví tema hned při načtení
+      (function () {
+        var stored = localStorage.getItem("theme");
+        var dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+    </style>
     <style>
     /* schová šipky u poli*/
     input[type="number"] {
@@ -21,7 +32,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script type="module" src="./dist/app.js"></script>
   </head>
-  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors dark:bg-slate-950 dark:text-slate-100">
     <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-4 py-10 sm:py-16">
       <header class="mb-8 flex items-center gap-3">
         <div
@@ -30,16 +41,25 @@
         </div>
         <div>
           <h1 class="text-xl font-semibold tracking-tight">Kalkulačka čisté mzdy</h1>
-          <p class="text-sm text-slate-500">Zaměstnanec · sazby 2026</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Zaměstnanec · sazby 2026</p>
         </div>
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Přepnout tmavý režim"
+          class="ml-auto grid size-10 place-items-center rounded-2xl border border-slate-200 text-slate-500 transition hover:border-slate-300 hover:text-slate-700 dark:border-slate-700 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-200"
+        >
+          <i data-lucide="moon" class="size-5 dark:hidden"></i>
+          <i data-lucide="sun" class="size-5 hidden dark:block"></i>
+        </button>
       </header>
 
       <div class="grid gap-6 md:grid-cols-2">
-        <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 class="mb-5 text-xs font-semibold tracking-wider text-slate-400 uppercase">Vstup</h2>
+        <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+          <h2 class="mb-5 text-xs font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">Vstup</h2>
 
           <label class="block">
-            <span class="mb-2 block text-sm font-medium text-slate-700">Hrubá měsíční mzda</span>
+            <span class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">Hrubá měsíční mzda</span>
             <div class="relative">
               <input
                 id="gross"
@@ -48,29 +68,29 @@
                 step="100"
                 value="40000"
                 inputmode="numeric"
-                class="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 pr-16 text-2xl font-semibold tabular-nums outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                class="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 pr-16 text-2xl font-semibold tabular-nums outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-800 dark:focus:bg-slate-700"
               >
               <span
-                class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-medium text-slate-400">CZK</span>
+                class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm font-medium text-slate-400 dark:text-slate-500">CZK</span>
             </div>
           </label>
 
           <label
-            class="mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-slate-200 p-4 transition hover:border-slate-300">
+            class="mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-slate-200 p-4 transition hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600">
             <span>
-              <span class="block text-sm font-medium text-slate-700">Sleva na poplatníka</span>
-              <span class="mt-0.5 block text-xs text-slate-500">Uplatnit základní slevu</span>
+              <span class="block text-sm font-medium text-slate-700 dark:text-slate-200">Sleva na poplatníka</span>
+              <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">Uplatnit základní slevu</span>
             </span>
             <input id="taxpayer" type="checkbox" checked class="peer sr-only">
             <span
               aria-hidden="true"
-              class="relative h-6 w-11 shrink-0 rounded-full bg-slate-200 transition peer-checked:bg-emerald-500 peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/20 after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:shadow-sm after:transition peer-checked:after:translate-x-5"
+              class="relative h-6 w-11 shrink-0 rounded-full bg-slate-200 transition peer-checked:bg-emerald-500 peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/20 after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:shadow-sm after:transition peer-checked:after:translate-x-5 dark:bg-slate-700"
             ></span>
           </label>
 
           <label class="mt-5 block">
-            <span class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700">
-              <i data-lucide="users" class="size-4 text-slate-400"></i>
+            <span class="mb-2 flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+              <i data-lucide="users" class="size-4 text-slate-400 dark:text-slate-500"></i>
               Počet dětí
             </span>
             <div class="flex items-center gap-3">
@@ -81,49 +101,49 @@
                 step="1"
                 value="0"
                 inputmode="numeric"
-                class="h-11 w-24 rounded-xl border border-slate-200 bg-slate-50 px-4 text-lg font-semibold tabular-nums outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                class="h-11 w-24 rounded-xl border border-slate-200 bg-slate-50 px-4 text-lg font-semibold tabular-nums outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-700 dark:bg-slate-800 dark:focus:bg-slate-700"
               >
-              <span class="text-xs text-slate-500">Za každé dítě</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Za každé dítě</span>
             </div>
           </label>
         </section>
 
-        <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <p class="text-sm font-medium text-slate-500">Čistá mzda</p>
-              <p id="net" class="mt-1 text-4xl font-semibold tracking-tight text-emerald-600">—</p>
-              <p class="mt-1 text-xs text-slate-400">měsíčně</p>
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Čistá mzda</p>
+              <p id="net" class="mt-1 text-4xl font-semibold tracking-tight text-emerald-600 dark:text-emerald-400">—</p>
+              <p class="mt-1 text-xs text-slate-400 dark:text-slate-500">měsíčně</p>
             </div>
-            <div class="grid size-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-600">
+            <div class="grid size-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
               <i data-lucide="wallet" class="size-5"></i>
             </div>
           </div>
 
-          <div class="mt-6 flex h-3 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+          <div class="mt-6 flex h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800" aria-hidden="true">
             <div id="bar-net" class="w-0 bg-emerald-400 transition-[width] duration-300"></div>
             <div id="bar-tax" class="w-0 bg-amber-400 transition-[width] duration-300"></div>
             <div id="bar-social" class="w-0 bg-sky-400 transition-[width] duration-300"></div>
             <div id="bar-health" class="w-0 bg-rose-400 transition-[width] duration-300"></div>
           </div>
 
-          <dl class="mt-6 divide-y divide-slate-100 text-sm">
+          <dl class="mt-6 divide-y divide-slate-100 text-sm dark:divide-slate-800">
             <div class="flex items-center justify-between gap-4 py-3">
-              <dt class="flex items-center gap-2 text-slate-500">
+              <dt class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
                 <i data-lucide="landmark" class="size-4 text-amber-500"></i>
                 Daň z příjmu
               </dt>
               <dd id="tax" class="font-semibold tabular-nums">—</dd>
             </div>
             <div class="flex items-center justify-between gap-4 py-3">
-              <dt class="flex items-center gap-2 text-slate-500">
+              <dt class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
                 <span class="size-2.5 rounded-full bg-sky-400"></span>
                 Sociální pojištění
               </dt>
               <dd id="social" class="font-semibold tabular-nums">—</dd>
             </div>
             <div class="flex items-center justify-between gap-4 py-3">
-              <dt class="flex items-center gap-2 text-slate-500">
+              <dt class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
                 <i data-lucide="heart-pulse" class="size-4 text-rose-500"></i>
                 Zdravotní pojištění
               </dt>
@@ -133,7 +153,7 @@
         </section>
       </div>
 
-      <footer class="mt-8 flex flex-col items-center gap-2 text-center text-xs text-slate-400">
+      <footer class="mt-8 flex flex-col items-center gap-2 text-center text-xs text-slate-400 dark:text-slate-500">
         <p>Orientační výpočet pro zaměstnance v roce 2026. Nezahrnuje daňový bonus ani další slevy.</p>
         <p>
           © 2026
@@ -141,7 +161,7 @@
             href="https://github.com/meywy"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-medium text-slate-500 transition hover:text-emerald-600"
+            class="font-medium text-slate-500 transition hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400"
           >Meywy</a>
         </p>
       </footer>
