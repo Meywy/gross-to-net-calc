@@ -1,4 +1,4 @@
-import { createIcons, HeartPulse, Landmark, Users, Wallet } from "lucide";
+import { createIcons, HeartPulse, Landmark, Moon, Sun, Users, Wallet } from "lucide";
 import { calculateSalary } from "./calc.ts";
 
 const currency = new Intl.NumberFormat("cs-CZ", {
@@ -31,6 +31,17 @@ const bars = {
   health: el<HTMLElement>("#bar-health"),
 };
 
+const themeToggle = el<HTMLButtonElement>("#theme-toggle");
+
+function applyTheme(dark: boolean): void {
+  document.documentElement.classList.toggle("dark", dark);
+  localStorage.setItem("theme", dark ? "dark" : "light");
+}
+
+themeToggle.addEventListener("click", () => {
+  applyTheme(!document.documentElement.classList.contains("dark"));
+});
+
 function parseAmount(raw: string): number {
   const value = Number(raw.replace(",", "."));
   return Number.isFinite(value) ? Math.round(Math.max(0, value)) : 0;
@@ -60,7 +71,7 @@ for (const input of [grossInput, taxpayerInput, childrenInput]) {
 }
 
 createIcons({
-  icons: { Wallet, Landmark, HeartPulse, Users },
+  icons: { Wallet, Landmark, HeartPulse, Users, Moon, Sun },
   attrs: { "stroke-width": "1.8" },
 });
 
