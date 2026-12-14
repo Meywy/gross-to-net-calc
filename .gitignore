@@ -1,0 +1,6 @@
+dist/
+.deno/
+node_modules/
+result
+*.log
+.DS_Store
