@@ -1,5 +1,5 @@
 import { createIcons, HeartPulse, Landmark, Moon, Sun, Users, Wallet } from "lucide";
-import { calculateSalary } from "./calc.ts";
+import { calculateSalary, type SalaryBreakdown } from "./calc.ts";
 
 const currency = new Intl.NumberFormat("cs-CZ", {
   style: "currency",
@@ -24,7 +24,9 @@ const tax = el<HTMLElement>("#tax");
 const social = el<HTMLElement>("#social");
 const health = el<HTMLElement>("#health");
 
-const bars = {
+const barKeys = ["net", "tax", "social", "health"] as const satisfies readonly (keyof SalaryBreakdown)[];
+
+const bars: Record<(typeof barKeys)[number], HTMLElement> = {
   net: el<HTMLElement>("#bar-net"),
   tax: el<HTMLElement>("#bar-tax"),
   social: el<HTMLElement>("#bar-social"),
@@ -37,6 +39,9 @@ function applyTheme(dark: boolean): void {
   document.documentElement.classList.toggle("dark", dark);
   localStorage.setItem("theme", dark ? "dark" : "light");
 }
+
+const savedTheme = localStorage.getItem("theme");
+applyTheme(savedTheme ? savedTheme === "dark" : true);
 
 themeToggle.addEventListener("click", () => {
   applyTheme(!document.documentElement.classList.contains("dark"));
@@ -59,16 +64,17 @@ function render(): void {
   social.textContent = currency.format(breakdown.social);
   health.textContent = currency.format(breakdown.health);
 
-  // ukazuje jaký díl hrubé mzdy ta část vyttvoří
-  for (const [key, bar] of Object.entries(bars)) {
-    const value = breakdown[key as keyof typeof bars];
-    bar.style.width = breakdown.gross > 0 ? `${(value / breakdown.gross) * 100}%` : "0%";
+  // ukazuje jaký díl hrubé mzdy ta část vytvoří
+  for (const key of barKeys) {
+    const value = breakdown[key];
+    bars[key].style.width = breakdown.gross > 0 ? `${(value / breakdown.gross) * 100}%` : "0%";
   }
 }
 
-for (const input of [grossInput, taxpayerInput, childrenInput]) {
+for (const input of [grossInput, childrenInput]) {
   input.addEventListener("input", render);
 }
+taxpayerInput.addEventListener("change", render);
 
 createIcons({
   icons: { Wallet, Landmark, HeartPulse, Users, Moon, Sun },
